@@ -29,7 +29,7 @@
     owned: new Set(['bg:forest']), weather: 'sun',
     hasUmbrella() { return this.owned.has('acc:umbrella'); },
     // 레벨: 모은 감정 수(xp)로 오른다. 처음엔 쉽고 갈수록 어렵다 — Lv.n → n+1 에 감정 n+1개(Lv.1→2: 2개, 2→3: 3개, 3→4: 4개 …). 달이 바뀌어도 이어진다
-    xp: 18,
+    xp: 0, // 새로고침하면 Lv.1, 게이지 빈 상태부터(사용자 요청)
     need(lv) { return lv + 1; },
     lvState() { let lv = 1, x = this.xp; while (x >= this.need(lv)) { x -= this.need(lv); lv++; } return { lv, into: x, need: this.need(lv) }; },
     level() { return this.lvState().lv; },
