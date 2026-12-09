@@ -427,5 +427,8 @@
   if (q.has('list')) document.body.classList.add('list'); // v3: 왼쪽 화면 목록은 ?list 일 때만 보인다
   fit();
   if (q.get('h')) $('#device').style.height = q.get('h') + 'px';
-  go(location.hash.slice(1) || 'ob1');
+  // v3: 새로고침하면 늘 온보딩 1부터 시작한다(사용자 요청). #화면id 바로 가기는 확인용 ?list·?bare 일 때만
+  const deep = (q.has('list') || q.has('bare')) && location.hash.slice(1);
+  if (!deep && location.hash) history.replaceState(null, '', location.pathname + location.search);
+  go(deep || 'ob1');
 })();
