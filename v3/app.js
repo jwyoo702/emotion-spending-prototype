@@ -377,7 +377,8 @@
     v[1].innerHTML = '<b class="s18 mute">기록 없음</b><span>기록이 쌓이면 보여요</span>';
   };
   s12Input.addEventListener('input', sum12);
-  $('[data-save-goal]', s12).addEventListener('click', () => { setGoal(false); gSet(true); toast('12월 목표를 저장했어요'); });
+  // v3: 목표를 저장하면 새 달(12월)로 넘어가 바로 홈으로 돌아간다(사용자 요청)
+  $('[data-save-goal]', s12).addEventListener('click', () => { setGoal(false); gSet(true); SoB.Game.newMonth(); go('home'); toast('12월 목표를 저장했어요'); });
   $('[data-open-goal]', s12).addEventListener('click', () => setGoal(true));
   goalDim.addEventListener('click', () => setGoal(false));
 
