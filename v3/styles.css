@@ -50,6 +50,8 @@ textarea { font: inherit; }
 .index button { display: block; width: 100%; padding: 7px 8px; border-radius: 8px; color: var(--text-tertiary); letter-spacing: -.2px; }
 .index button:hover { background: rgba(0,0,0,.05); }
 .index button.on { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+/* v3: 공개 페이지는 휴대폰 화면만 보인다. 화면 목록은 ?list 일 때만 */
+body:not(.list) .index { display: none; }
 
 .device {
   position: relative; width: 393px; height: 852px; flex: none;

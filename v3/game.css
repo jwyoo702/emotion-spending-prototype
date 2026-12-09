@@ -285,4 +285,5 @@
 #ob2 .ob-shot { height: 420px; }
 #obS .ob-shot { height: 360px; -webkit-mask-image: none; mask-image: none; }
 #ob1 > .ob-stage.grow, #ob2 > .ob-stage.grow { padding-bottom: 14px; }
+#obS > .ob-stage.grow { padding-bottom: 84px; } /* 소복이가 글에 붙어 아래로 처져 보여서 56px 올림(사용자 요청) */
 #ob3 > .ob-stage.grow { padding-bottom: 88px; } /* 알림 카드 묶음은 그림이 낮아 아래로 처져 보여서 60px 올림 */

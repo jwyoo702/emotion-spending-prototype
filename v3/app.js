@@ -421,9 +421,10 @@
   addEventListener('resize', fit);
 
   /* ───────── 시작 ───────── */
-  // ?bare : 목록·그림자 없이 프레임만 (디자인 대조용), ?h=1077 : 프레임 높이 지정
+  // ?list : 왼쪽 화면 목록 보이기, ?bare : 목록·그림자 없이 프레임만 (디자인 대조용), ?h=1077 : 프레임 높이 지정
   const q = new URLSearchParams(location.search);
   if (q.has('bare')) document.body.classList.add('bare');
+  if (q.has('list')) document.body.classList.add('list'); // v3: 왼쪽 화면 목록은 ?list 일 때만 보인다
   fit();
   if (q.get('h')) $('#device').style.height = q.get('h') + 'px';
   go(location.hash.slice(1) || 'ob1');
